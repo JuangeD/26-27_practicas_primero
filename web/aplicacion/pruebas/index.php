@@ -53,6 +53,8 @@ function cuerpo()
             <li><a href="pruebaFicheros.php">Ej. Prueba Ficheros</a></li>
             <li>-</li>
             <li><a href="pruebacookie-sesion.php">Ej. Prueba Cookies y Sesion</a></li>
+            <li>-</li>
+            <li><a href="prue_bd.php">Prueba BD</a></li>
         </ul>
     </nav>
     
