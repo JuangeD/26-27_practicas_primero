@@ -14,10 +14,10 @@ $barra = [
 // Datos básicos
 $usuario = getenv("MYSQL_USER");
 $contrasenia = getenv("MYSQL_PASSWORD");
-$servidor = "localhost";
-$basedatos = "practicas_primero"; //getenv("MYSQL_DATABASE");
+$servidor = getenv("MYSQL_SERVIDOR");
+$basedatos = getenv("MYSQL_DATABASE");
 
-$bd = mysqli_connect($servidor, $usuario, $contrasenia, $basedatos, 3307);
+$bd = mysqli_connect($servidor, $usuario, $contrasenia, $basedatos);
 
 
 if($bd->connect_errno)
@@ -30,14 +30,25 @@ $bd->set_charset("utf8");
 
 $consulta = mysqli_query($bd, "select * from personas");
 
-$fila = mysqli_fetch_assoc($consulta);
+/* $fila = mysqli_fetch_assoc($consulta); */
+
+$filas = [];
+
+while($fila = mysqli_fetch_assoc($consulta))
+{
+    $fila["enlace"]="<a href=\abrir.php?id={$fila["id_persona"]}>".
+                    "<img src='/imagenes/24x24/ver.png' alt='ver' />".
+                    "</a>";
+
+    $filas[] = $fila;
+}
 
 //dibuja la plantilla de la vista
 inicioCabecera("Mi aplicacion");
 cabecera();
 finCabecera();
 inicioCuerpo("PASO PARAMETROs", $barra);
-cuerpo();  //llamo a la vista
+cuerpo($filas);  //llamo a la vista
 finCuerpo();
 // **********************************************************
 
@@ -50,12 +61,29 @@ function cabecera()
 }
 
 //vista
-function cuerpo()
+function cuerpo(array $filas)
 {
 ?>
     <br><br>
-
+    <table>
+        <thead>
+            <tr>
+                <th>nombre</th>
+                <th>operaciones</th>
+            </tr>
+        </thead>
+        <tbody>
 <?php
+        foreach($filas as $fila)
+        {
+            echo "<tr>";
+            echo "<td>{$fila["nombre"]}</td>";
+            echo "<td>{$fila["enlace"]}</td>";
+            echo "</tr>".PHP_EOL;
+        }
 
-
+?>
+        </tbody>
+    </table>
+<?php
 }
