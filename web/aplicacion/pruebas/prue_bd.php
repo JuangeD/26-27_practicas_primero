@@ -1,6 +1,8 @@
 <?php
 include_once(dirname(__FILE__) . "/../../cabecera.php");
 //controlador
+mysqli_report(MYSQLI_REPORT_OFF);
+
 $barra = [
     [
         "TEXTO" => "index",
@@ -29,7 +31,7 @@ if($bd->connect_errno)
 $bd->set_charset("utf8");
 
 // Generar la consulta para una tabla
-$sentSelect = "*";
+$sentSelect = "id_persona, nombre";
 $sentFrom = "personas";
 $sentWhere = "";
 $sentOrder = "nombre";
@@ -61,8 +63,11 @@ $filas = [];
 
 while($fila = mysqli_fetch_assoc($consulta))
 {
-    $fila["enlace"]="<a href=\abrir.php?id={$fila["id_persona"]}>".
+    $fila["enlace"]="<a href=\aplicacion/pruebas/prue_bd_abrir.php?id={$fila["id_persona"]}>".
                     "<img src='/imagenes/24x24/ver.png' alt='ver' />".
+                    "</a>".
+                    "<a href=\aplicacion/pruebas/prue_bd_modificar.php?id={$fila["id_persona"]}>".
+                    "<img src='/imagenes/24x24/modificar.png' alt='ver' />".
                     "</a>";
 
     $filas[] = $fila;
@@ -72,7 +77,7 @@ while($fila = mysqli_fetch_assoc($consulta))
 inicioCabecera("Mi aplicacion");
 cabecera();
 finCabecera();
-inicioCuerpo("PASO PARAMETROs", $barra);
+inicioCuerpo("PRUEBA BD", $barra);
 cuerpo($filas);  //llamo a la vista
 finCuerpo();
 // **********************************************************
