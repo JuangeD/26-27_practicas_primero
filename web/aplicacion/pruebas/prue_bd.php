@@ -28,9 +28,34 @@ if($bd->connect_errno)
 
 $bd->set_charset("utf8");
 
-$consulta = mysqli_query($bd, "select * from personas");
+// Generar la consulta para una tabla
+$sentSelect = "*";
+$sentFrom = "personas";
+$sentWhere = "";
+$sentOrder = "nombre";
 
-/* $fila = mysqli_fetch_assoc($consulta); */
+// miro si hay filtrado
+if(isset($_POST["f"]))
+{
+    $nombre = $_POST["nombre"]??"";
+
+    if($nombre)
+    {
+        $sentWhere = "nombre regexp '.*$nombre.*'";
+    }
+}
+
+// relleno la sentencia
+$sentencia="SELECT $sentSelect ".
+            "FROM $sentFrom ";
+
+if($sentWhere)
+    $sentencia.="WHERE $sentWhere ";
+
+if($sentOrder)
+    $sentencia .= "ORDER BY $sentOrder";
+
+$consulta = mysqli_query($bd, $sentencia);
 
 $filas = [];
 
@@ -65,6 +90,11 @@ function cuerpo(array $filas)
 {
 ?>
     <br><br>
+    Criterios de filtrado <br>
+    <form method="post">
+        nombre: <input type="text" name="nombre"><br>
+        <input type="submit" value="Filtrar" name="f" class="boton">
+    </form>
     <table>
         <thead>
             <tr>
